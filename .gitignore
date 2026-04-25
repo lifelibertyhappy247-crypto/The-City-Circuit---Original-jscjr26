@@ -1,0 +1,46 @@
+# Build directories
+build/
+CMakeFiles/
+cmake_build_debug/
+cmake_build_release/
+
+# Build artifacts
+*.o
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+
+# CMake
+CMakeCache.txt
+CMakeUserPresets.json
+*.cmake
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+dependencies/
+vendor/
+
+# Test artifacts
+testing/
+coverage/
+*.gcov
+
+# Python
+__pycache__/
+*.pyc
+*.pyd
+.Python
+
+# Package files
+*.tar.gz
+*.zip
