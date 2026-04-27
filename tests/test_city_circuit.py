@@ -1,6 +1,6 @@
 import pytest
 
-from city_circuit import CityCircuit, Electron, NanoDistrict, Proton
+from city_circuit import CityCircuit, Electron, NanoDistrict, Neutron, Proton
 
 
 def test_places_energetic_es_into_available_districts():
@@ -24,13 +24,13 @@ def test_places_energetic_es_into_available_districts():
     assert assignments["e3"] != "unhoused"
 
 
-def test_add_proton_ps_flow_and_particle_housing():
-    core = NanoDistrict("Core", width_nm=3, height_nm=3, max_particles=2)
+def test_add_proton_neutron_ps_flow_and_particle_housing():
+    core = NanoDistrict("Core", width_nm=3, height_nm=3, max_particles=3)
     city = CityCircuit([core], time_scale="ps")
 
-    assignments = city.place_particles([Electron("e", 2.0), Proton("p", 1.0)])
+    assignments = city.place_particles([Electron("e", 2.0), Proton("p", 1.0), Neutron("n", 1.0)])
 
-    assert assignments == {"e": "Core", "p": "Core"}
+    assert assignments == {"e": "Core", "p": "Core", "n": "Core"}
     assert city.dt_seconds == 1e-12
 
 

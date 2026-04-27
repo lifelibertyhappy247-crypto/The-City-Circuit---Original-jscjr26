@@ -40,7 +40,19 @@ class Proton:
             raise ValueError("Proton energy must be positive.")
 
 
-Particle = Union[Electron, Proton]
+@dataclass(frozen=True)
+class Neutron:
+    """Represents an energetic neutron (n) that can be housed in the city."""
+
+    identifier: str
+    energy_ev: float
+
+    def __post_init__(self) -> None:
+        if self.energy_ev <= 0:
+            raise ValueError("Neutron energy must be positive.")
+
+
+Particle = Union[Electron, Proton, Neutron]
 
 
 @dataclass
